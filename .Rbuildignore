@@ -4,3 +4,4 @@
 ^\.Rproj\.user$
 ^\.travis\.yml$
 ^README\.md$
+^vignettes/stmVignette\.Rnw$

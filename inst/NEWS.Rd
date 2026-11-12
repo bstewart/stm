@@ -1,7 +1,8 @@
 \name{NEWS}
 \title{NEWS file for the stm package}
-\section{Version 1.3.9}{
+\section{Version 1.3.10}{
 \itemize{
+\item Updated the hyperlinks in the vignette PDF: links that had moved now point to their current locations (https where available) and links to pages that no longer exist, no longer respond or redirect to pages that block automated checks were removed (the printed text is unchanged).  The link to the full political blog data used in the vignette (\code{poliblogs2008.csv}) now points to its new home on the package's GitHub releases page.  Version 1.3.9 was submitted to CRAN but not released because its incoming checks flagged these links.
 \item The vignette is now shipped as a static PDF (the published JSS article, Roberts, Stewart and Tingley 2019) via R.rsp. Previously the vignette was rebuilt during checks and downloaded fitted model objects from GitHub, which could fail when the resource was unavailable, violating CRAN's policy on Internet resources. The executable Rnw source remains in the GitHub repository.
 \item Fixed URLs without a scheme in the vignette and switched the package URL to https.
 }

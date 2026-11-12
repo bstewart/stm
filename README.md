@@ -28,6 +28,12 @@ The package currently includes functionality to:
 
 See other materials at www.structuraltopicmodel.com
 
+The full 2008 political blog data used in the vignette (`poliblogs2008.csv`, 13,246 posts, 37 MB) is too large to ship with the package; download it from the [poliblogs2008 release](https://github.com/bstewart/stm/releases/tag/poliblogs2008) or read it directly:
+```
+data <- read.csv("https://github.com/bstewart/stm/releases/download/poliblogs2008/poliblogs2008.csv")
+```
+A random sample of 5,000 posts ships with the package as `poliblog5k`.
+
 ### Installation Instructions
 Assuming you already have R installed (if not see http://www.r-project.org/),
 to install the CRAN version, simply use:
