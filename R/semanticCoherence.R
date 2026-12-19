@@ -88,18 +88,13 @@ semCoh1beta <- function(mat, M, beta){
   temp <- match(as.vector(top.words),wordlist)
   labels <- split(temp, rep(1:nrow(beta), each=M))
   
-  #Note this could be done with recursion in an elegant way, but let's just be simpler about it.
-  sem <- function(ml,cross) {
-    m <- ml[1]; l <- ml[2]
-    log(.01 + cross[m,l]) - log(cross[l,l] + .01)
-  }
-  result <- vector(length=nrow(beta))
-  for(k in 1:nrow(beta)) {
-    grid <- expand.grid(labels[[k]],labels[[k]])
-    colnames(grid) <- c("m", "l") #corresponds to original paper
-    grid <- grid[grid$m > grid$l,]
-    calc <- apply(grid,1,sem,cross)
-    result[k] <- sum(calc)
+  # Each column supplies the denominator for lower-ranked words in that topic.
+  result <- numeric(nrow(beta))
+  for(k in seq_len(nrow(beta))) {
+    ids <- labels[[k]]
+    counts <- log(.01 + cross[ids, ids, drop=FALSE])
+    terms <- sweep(counts, 2, diag(counts), "-")
+    result[k] <- sum(terms[lower.tri(terms)])
   }
   return(result)
 }
